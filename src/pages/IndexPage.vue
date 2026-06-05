@@ -1,12 +1,12 @@
 <script setup>
 import { ref } from 'vue'
 import AttendeeStep from '@/components/AttendeeStep.vue'
+import SessionSelection from '@/components/SessionSelection.vue'
 
 /**
  * IndexPage - Main registration wizard page
  *
- * Currently displays Step 1 (Attendee Information).
- * Will be extended to handle multi-step navigation.
+ * Displays Step 1 and Step 2 as part of the registration wizard.
  */
 
 const currentStep = ref(1)
@@ -26,14 +26,34 @@ const handleAttendeeStepComplete = (data) => {
     selectedTicket: data.selectedTicket,
     attendeeInfo: data.attendeeInfo,
   }
+  currentStep.value = 2
+}
 
-  // Move to next step (will be implemented when Step 2 is added)
-  console.log('Step 1 complete:', data)
-  console.log('Moving to Step 2: Sessions')
+const handleSessionStepComplete = (data) => {
+  registrationData.value = {
+    ...registrationData.value,
+    sessions: data.selectedSessionIds,
+  }
+  currentStep.value = 3
+}
+
+const handleSessionStepPrevious = () => {
+  currentStep.value = 1
 }
 </script>
 
 <template>
-  <!-- Step 1: Attendee Information -->
-  <AttendeeStep @complete="handleAttendeeStepComplete" />
+  <div>
+    <AttendeeStep v-if="currentStep === 1" @complete="handleAttendeeStepComplete" />
+
+    <SessionSelection
+      v-else-if="currentStep === 2"
+      @complete="handleSessionStepComplete"
+      @previous="handleSessionStepPrevious"
+    />
+
+    <div v-else class="q-pa-lg text-center text-neutral-muted">
+      Step 3 content placeholder
+    </div>
+  </div>
 </template>

@@ -49,7 +49,15 @@ const TRANSLATIONS = {
     actionBar: {
       next: 'Next',
       previous: 'Previous',
+      back: 'Back',
       nextStepLabel: 'Next: Session Selection',
+    },
+    sessionSelection: {
+      title: 'Select sessions',
+      nextStepLabel: 'Next: Add-ons',
+      selectedCount: '${count} sessions selected',
+      soldOut: 'Sold out',
+      remaining: '${count} spots left',
     },
     ticket: {
       general: 'General',
@@ -120,7 +128,15 @@ const TRANSLATIONS = {
     actionBar: {
       next: '下一步',
       previous: '上一步',
+      back: '返回',
       nextStepLabel: '下一步：場次選擇',
+    },
+    sessionSelection: {
+      title: '選擇您要參加的場次',
+      nextStepLabel: '下一步：加購項目',
+      selectedCount: '已選 ${count} 個場次',
+      soldOut: '已售完',
+      remaining: '剩餘 ${count} 位',
     },
     ticket: {
       general: '一般票',
