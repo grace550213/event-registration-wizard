@@ -1,4 +1,8 @@
 import UnoCSS from 'unocss/vite'
+import path from 'path'
+import { fileURLToPath } from 'url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export default function () {
   return {
@@ -17,6 +21,11 @@ export default function () {
         viteConf.plugins.push(
           ...UnoCSS(),
         );
+        viteConf.resolve = viteConf.resolve || {};
+        viteConf.resolve.alias = {
+          ...viteConf.resolve.alias,
+          '@': path.resolve(__dirname, './src'),
+        };
       },
     },
 

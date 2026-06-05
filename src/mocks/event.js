@@ -1,10 +1,10 @@
 const PERKS = {
-  ALL_SESSIONS: 'All sessions',
-  KEYNOTE_ACCESS: 'Keynote access',
-  LUNCH_INCLUDED: 'Lunch included',
-  VIP_LOUNGE: 'VIP lounge',
-  SPEAKER_MEET_GREET: 'Speaker meet & greet',
-  WORKSHOP_DISCOUNT: '10% off workshops',
+  ALL_SESSIONS: 'ticket.perks.allSessions',
+  KEYNOTE_ACCESS: 'ticket.perks.keynoteAccess',
+  LUNCH_INCLUDED: 'ticket.perks.lunchIncluded',
+  VIP_LOUNGE: 'ticket.perks.vipLounge',
+  SPEAKER_MEET_GREET: 'ticket.perks.speakerMeetGreet',
+  WORKSHOP_DISCOUNT: 'ticket.perks.workshopDiscount',
 }
 export const event = {
   id: 'evt-2028-webdev',
@@ -18,23 +18,23 @@ export const event = {
   ticketTypes: [
     {
       id: 'general',
-      name: 'General',
+      name: 'ticket.general',
       price: 299,
-      description: 'Access to all sessions and keynotes',
+      description: 'ticket.description.general',
       perks: [PERKS.ALL_SESSIONS, PERKS.KEYNOTE_ACCESS, PERKS.LUNCH_INCLUDED],
     },
     {
       id: 'vip',
-      name: 'VIP',
+      name: 'ticket.vip',
       price: 599,
-      description: 'Premium experience with exclusive perks',
+      description: 'ticket.description.vip',
       perks: [PERKS.ALL_SESSIONS, PERKS.KEYNOTE_ACCESS, PERKS.LUNCH_INCLUDED, PERKS.VIP_LOUNGE, PERKS.SPEAKER_MEET_GREET, PERKS.WORKSHOP_DISCOUNT],
     },
     {
       id: 'student',
-      name: 'Student',
+      name: 'ticket.student',
       price: 99,
-      description: 'Discounted rate for students with valid ID',
+      description: 'ticket.description.student',
       perks: [PERKS.ALL_SESSIONS, PERKS.KEYNOTE_ACCESS],
     },
   ],
