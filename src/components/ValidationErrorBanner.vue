@@ -62,10 +62,8 @@ const errorLines = computed(() => {
 </script>
 
 <template>
-  <div
-    role="alert"
-    class="flex flex-col gap-2 rounded-[6px] border-solid border-danger-muted bg-danger-muted-rest p-4"
-  >
+  <div role="alert"
+    class="flex flex-col gap-2 rounded-[6px] border-1 border-solid border-danger-muted bg-danger-muted-rest p-4">
     <p class="text-sm font-medium text-danger">
       {{ t('review.validation.title') }}
     </p>
@@ -73,11 +71,9 @@ const errorLines = computed(() => {
     <ul class="flex flex-col gap-1 pl-none">
       <li v-for="(line, i) in errorLines" :key="i" class="flex items-start gap-1.5">
         <span class="text-sm text-danger select-none">•</span>
-        <button
-          type="button"
+        <button type="button"
           class="border-none bg-transparent text-sm text-danger text-left hover:underline underline-offset-2 hover:cursor-pointer transition-opacity hover:opacity-80"
-          @click="$emit('navigate-to-step', line.step)"
-        >
+          @click="$emit('navigate-to-step', line.step)">
           {{ line.text }}
         </button>
       </li>

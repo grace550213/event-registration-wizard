@@ -1,19 +1,4 @@
 <script setup>
-
-/**
- * ActionBar component - Navigation buttons for registration steps
- *
- * Props:
- * - isNextDisabled: Whether next button should be disabled
- * - isPreviousHidden: Whether previous button should be hidden
- * - isLoading: Whether buttons are in loading state
- * - nextLabel: Label for next button
- * - previousLabel: Label for previous button
- *
- * Emits:
- * - next: When next button is clicked
- * - previous: When previous button is clicked
- */
 defineProps({
   isNextDisabled: {
     type: Boolean,
@@ -43,37 +28,17 @@ defineEmits(['next', 'previous'])
 <template>
   <div class="action-bar flex items-center justify-between bg-surface-l0 border-t border-neutral-muted">
     <!-- Loading Progress -->
-    <q-linear-progress
-      v-if="isLoading"
-      indeterminate
-      color="brand"
-      class="absolute inset-x-0 top-0 h-1"
-    />
+    <q-linear-progress v-if="isLoading" indeterminate color="brand" class="absolute inset-x-0 top-0 h-1" />
 
     <!-- Previous Button -->
-    <q-btn
-      v-if="!isPreviousHidden"
-      :label="previousLabel"
-      no-caps
-      unelevated
-      size="14px"
-      class="btn-previous rounded-[10px] bg-muted-rest text-neutral-muted"
-      :disable="isLoading"
-      @click="$emit('previous')"
-    />
+    <q-btn v-if="!isPreviousHidden" :label="previousLabel" no-caps unelevated size="14px"
+      class="btn-previous rounded-[10px] bg-muted-rest text-neutral-muted" :disable="isLoading"
+      @click="$emit('previous')" />
     <div v-else />
 
     <!-- Next Button -->
-    <q-btn
-      :label="nextLabel"
-      color="accent"
-      class="btn-next rounded-[10px]"
-      no-caps
-      unelevated
-      :disable="isNextDisabled || isLoading"
-      :loading="isLoading"
-      @click="$emit('next')"
-    />
+    <q-btn :label="nextLabel" color="accent" class="btn-next rounded-[10px]" no-caps unelevated
+      :disable="isNextDisabled || isLoading" :loading="isLoading" @click="$emit('next')" />
   </div>
 </template>
 
@@ -82,6 +47,7 @@ defineEmits(['next', 'previous'])
   background-color: var(--bg-surface-l0);
   gap: 1rem;
 }
+
 :deep(.btn-previous),
 :deep(.btn-next) {
   padding: 0.75rem 1.5rem;

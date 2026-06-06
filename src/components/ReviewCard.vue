@@ -21,34 +21,25 @@ defineEmits(['edit'])
 </script>
 
 <template>
-  <section
-    :class="[
-      'rounded-[14px] border-solid bg-surface-l1 overflow-hidden transition-colors duration-150',
-      hasError ? 'border-danger-emphasis border-2' : 'border-1 border-neutral-muted',
-    ]"
-  >
+  <section :class="[
+    'rounded-[14px] border-solid bg-surface-l1 overflow-hidden transition-colors duration-150',
+    hasError ? 'border-danger-emphasis border-2' : 'border-1 border-neutral-muted',
+  ]">
     <!-- Header row -->
-    <div
-      :class="[
-        'flex items-center justify-between px-5 pt-5 pb-2 border-b',
-        hasError ? 'border-danger-muted' : 'border-neutral-muted',
-      ]"
-    >
-      <h3
-        :class="[
-          'text-subtitle1 font-semibold',
-          hasError ? 'text-danger' : 'text-neutral',
-        ]"
-      >
+    <div :class="[
+      'flex items-center justify-between px-5 pt-5 pb-2 border-b',
+      hasError ? 'border-danger-muted' : 'border-neutral-muted',
+    ]">
+      <h3 :class="[
+        'text-subtitle1 font-semibold',
+        hasError ? 'text-danger' : 'text-neutral',
+      ]">
         {{ title }}
       </h3>
 
-      <button
-        v-if="stepNumber"
-        type="button"
+      <button v-if="stepNumber" type="button"
         class="text-sm font-semibold border-none bg-transparent text-brand-emphasis hover:cursor-pointer underline underline-offset-2 transition-opacity hover:opacity-80"
-        @click="$emit('edit')"
-      >
+        @click="$emit('edit')">
         {{ t('review.editStep', { step: stepNumber }) }}
       </button>
     </div>

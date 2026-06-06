@@ -77,40 +77,28 @@ const grandTotal = computed(
     </div>
 
     <!-- Workshops -->
-    <div
-      v-for="item in workshopItems"
-      :key="item.id"
-      class="flex items-center justify-between gap-2 py-1 text-sm text-neutral-muted"
-    >
+    <div v-for="item in workshopItems" :key="item.id"
+      class="flex items-center justify-between gap-2 py-1 text-sm text-neutral-muted">
       <span>{{ item.name }}</span>
       <span>{{ fmt(item.price) }}</span>
     </div>
 
     <!-- Meals -->
-    <div
-      v-for="item in mealItems"
-      :key="item.id"
-      class="flex items-center justify-between gap-2 py-1 text-sm text-neutral-muted"
-    >
+    <div v-for="item in mealItems" :key="item.id"
+      class="flex items-center justify-between gap-2 py-1 text-sm text-neutral-muted">
       <span>{{ item.name }}</span>
       <span>{{ fmt(item.price) }}</span>
     </div>
 
     <!-- Merchandise -->
-    <div
-      v-for="item in merchandiseItems"
-      :key="item.id"
-      class="flex items-center justify-between gap-2 py-1 text-sm text-neutral-muted"
-    >
+    <div v-for="item in merchandiseItems" :key="item.id"
+      class="flex items-center justify-between gap-2 py-1 text-sm text-neutral-muted">
       <span>{{ item.name }} ×{{ item.quantity }}</span>
       <span>{{ fmt(item.price * item.quantity) }}</span>
     </div>
 
     <!-- Discount -->
-    <div
-      v-if="workshopDiscount > 0"
-      class="flex items-center justify-between gap-2 py-1 text-sm text-brand"
-    >
+    <div v-if="workshopDiscount > 0" class="flex items-center justify-between gap-2 py-1 text-sm text-brand">
       <span>{{ t('review.workshopDiscount') }}</span>
       <span>-{{ fmt(workshopDiscount) }}</span>
     </div>

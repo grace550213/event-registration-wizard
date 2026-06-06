@@ -32,21 +32,13 @@ const formatTime = (iso) =>
 </script>
 
 <template>
-  <ReviewCard
-    :title="t('review.sessions')"
-    :step-number="2"
-    :has-error="step2HasErrors"
-    @edit="emit('edit')"
-  >
+  <ReviewCard :title="t('review.sessions')" :step-number="2" :has-error="step2HasErrors" @edit="emit('edit')">
     <p v-if="!selectedSessions.length" class="text-sm text-neutral-muted py-1">
       {{ t('review.noSessions') }}
     </p>
 
-    <div
-      v-for="session in selectedSessions"
-      :key="session.id"
-      class="flex items-start justify-between gap-2 py-1 border-b border-neutral-muted last:border-0"
-    >
+    <div v-for="session in selectedSessions" :key="session.id"
+      class="flex items-start justify-between gap-2 py-1 border-b border-neutral-muted last:border-0">
       <span class="text-sm text-neutral-muted flex-shrink-0 w-36">{{ formatTime(session.date) }}</span>
       <span class="text-sm text-neutral-default text-right flex-1">{{ session.title }}</span>
     </div>

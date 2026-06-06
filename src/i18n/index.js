@@ -95,16 +95,19 @@ const TRANSLATIONS = {
           phoneInvalid: 'Step 1: Phone number is invalid',
           companyRequired: 'Step 1: Company is required',
           jobTitleRequired: 'Step 1: Job title is required',
-          shippingRequired: 'Step 1: Shipping address is required for merchandise orders',
+          shippingRequired:
+            'Step 1: Shipping address is required for merchandise orders',
           sessionConflict: 'Step 2: Selected sessions have time conflicts',
-          sizeRequired: 'Step 3: Some merchandise items are missing a size selection',
+          sizeRequired:
+            'Step 3: Some merchandise items are missing a size selection',
         },
       },
     },
     success: {
       title: 'Registration Complete!',
       confirmationNumber: 'Confirmation #${number}',
-      personalMessage: 'Thank you, ${name}! Your ${ticketType} registration for ${eventName} is confirmed.',
+      personalMessage:
+        'Thank you, ${name}! Your ${ticketType} registration for ${eventName} is confirmed.',
       emailNote: 'You will receive a confirmation email at ${email}.',
       backToHome: 'Back to Home',
     },
@@ -124,7 +127,8 @@ const TRANSLATIONS = {
       merchandiseSection: 'Merchandise',
       merchandiseHelp: 'Choose product quantities and sizes where available.',
       shippingBannerTitle: 'Shipping Information',
-      shippingBanner: 'Merchandise items will be shipped to your address one week before the conference. Please ensure your shipping address in Step 1 is correct.',
+      shippingBanner:
+        'Merchandise items will be shipped to your address one week before the conference. Please ensure your shipping address in Step 1 is correct.',
       workshopConflict: 'Time conflict with selected sessions',
       soldOut: 'Sold out',
       remaining: '${count} spots left',
@@ -140,7 +144,7 @@ const TRANSLATIONS = {
       total: 'Total',
       selectSize: 'Size',
       addedToOrder: 'Added to order',
-      quantity: 'Qty'
+      quantity: 'Qty',
     },
     ticket: {
       general: 'General',
@@ -266,7 +270,8 @@ const TRANSLATIONS = {
     success: {
       title: '報名成功！',
       confirmationNumber: '確認編號 #${number}',
-      personalMessage: '感謝您，${name}！您的 ${ticketType} 票已確認報名 ${eventName}。',
+      personalMessage:
+        '感謝您，${name}！您的 ${ticketType} 票已確認報名 ${eventName}。',
       emailNote: '確認信將寄送至您的電子郵件 ${email}。',
       backToHome: '返回首頁',
     },
@@ -286,7 +291,8 @@ const TRANSLATIONS = {
       merchandiseSection: '周邊商品',
       merchandiseHelp: '選擇數量與尺寸（若適用）。',
       shippingBannerTitle: '運送資訊',
-      shippingBanner: '周邊商品將於會前一週寄送至您的地址，請確認 Step 1 的收件地址是否正確。',
+      shippingBanner:
+        '周邊商品將於會前一週寄送至您的地址，請確認 Step 1 的收件地址是否正確。',
       workshopConflict: '與已選場次時間衝突',
       soldOut: '已售完',
       remaining: '剩餘 ${count} 位',
@@ -302,7 +308,7 @@ const TRANSLATIONS = {
       total: '總計',
       selectSize: '尺寸',
       addedToOrder: '已加入訂單',
-      quantity: '數量'
+      quantity: '數量',
     },
     ticket: {
       general: '一般票',
@@ -350,7 +356,10 @@ const translate = (key, replacements = {}) => {
   if (typeof current === 'string') {
     return Object.keys(replacements).reduce(
       (result, replacementKey) =>
-        result.replace(new RegExp(`\\$\{${replacementKey}\}`, 'g'), replacements[replacementKey]),
+        result.replace(
+          new RegExp(`\\$\{${replacementKey}\}`, 'g'),
+          replacements[replacementKey],
+        ),
       current,
     )
   }

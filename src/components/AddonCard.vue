@@ -43,7 +43,10 @@ const formatTimeRange = () => {
 }
 
 const remainingSpots = computed(() => {
-  if (props.addon.capacity === undefined || props.addon.registered === undefined) {
+  if (
+    props.addon.capacity === undefined ||
+    props.addon.registered === undefined
+  ) {
     return ''
   }
 
@@ -66,13 +69,8 @@ const buttonClasses = computed(() => {
 </script>
 
 <template>
-  <button
-    type="button"
-    class="addon-card w-full text-left rounded-[6px] p-4 transition-all duration-200 text-left"
-    :class="[buttonClasses, 'flex flex-col gap-2']"
-    :disabled="isDisabled"
-    @click="!isDisabled && emit('select')"
-  >
+  <button type="button" class="addon-card w-full text-left rounded-[6px] p-4 transition-all duration-200"
+    :class="[buttonClasses, 'flex flex-col gap-2']" :disabled="isDisabled" @click="!isDisabled && emit('select')">
     <div class="flex items-start justify-between gap-2">
       <div class="flex-1">
         <h3 class="text-subtitle1">
@@ -101,6 +99,7 @@ const buttonClasses = computed(() => {
 .addon-card {
   box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.06);
 }
+
 .addon-card:hover:not(:disabled) {
   transform: translateY(-1px);
 }

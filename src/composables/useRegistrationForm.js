@@ -68,22 +68,31 @@ const isFormValid = computed(() => {
     formState.attendeeInfo.phone.trim() &&
     formState.attendeeInfo.company.trim() &&
     formState.attendeeInfo.jobTitle.trim() &&
-    (!hasMerchandiseSelected.value || formState.attendeeInfo.shippingAddress.trim())
+    (!hasMerchandiseSelected.value ||
+      formState.attendeeInfo.shippingAddress.trim())
   )
 })
 
 /** Whether any attendee-info field has an error (Step 1 indicator) */
 const step1HasErrors = computed(() =>
-  ['fullName', 'email', 'phone', 'company', 'jobTitle', 'shippingAddress', 'ticketType'].some(
-    (f) => !!errors[f],
-  ),
+  [
+    'fullName',
+    'email',
+    'phone',
+    'company',
+    'jobTitle',
+    'shippingAddress',
+    'ticketType',
+  ].some((f) => !!errors[f]),
 )
 
 /** Whether session time conflicts exist (Step 2 indicator) */
 const step2HasErrors = computed(() => !!errors.sessions)
 
 /** Whether any merchandise item is missing a required size selection (Step 3 indicator) */
-const step3HasErrors = computed(() => Object.values(errors.merchandise).some(Boolean))
+const step3HasErrors = computed(() =>
+  Object.values(errors.merchandise).some(Boolean),
+)
 
 /** Whether any step currently has validation errors */
 const hasAnyErrors = computed(
@@ -98,7 +107,8 @@ const hasAnyErrors = computed(
  * @param {number} bEnd - End of range B (ms)
  * @returns {boolean}
  */
-const rangesOverlap = (aStart, aEnd, bStart, bEnd) => aStart < bEnd && bStart < aEnd
+const rangesOverlap = (aStart, aEnd, bStart, bEnd) =>
+  aStart < bEnd && bStart < aEnd
 
 /**
  * Validates all fields across all steps at once.
@@ -109,21 +119,29 @@ const validateAllFields = () => {
   validationMode.value = true
 
   // ── Step 1: ticket type ───────────────────────────────────────────────────
-  errors.ticketType = formState.selectedTicketId ? '' : 'Please select a ticket type'
+  errors.ticketType = formState.selectedTicketId
+    ? ''
+    : 'Please select a ticket type'
 
-  // ── Step 1: attendee info ─────────────────────────────────────────────────
-  ;['fullName', 'email', 'phone', 'company', 'jobTitle'].forEach((field) =>
-    validateField(field, formState.attendeeInfo[field]),
-  )
+    // ── Step 1: attendee info ─────────────────────────────────────────────────
+    ;['fullName', 'email', 'phone', 'company', 'jobTitle'].forEach((field) =>
+      validateField(field, formState.attendeeInfo[field]),
+    )
 
   errors.shippingAddress = ''
-  if (hasMerchandiseSelected.value && !formState.attendeeInfo.shippingAddress?.trim()) {
-    errors.shippingAddress = 'Shipping address is required for merchandise orders'
+  if (
+    hasMerchandiseSelected.value &&
+    !formState.attendeeInfo.shippingAddress?.trim()
+  ) {
+    errors.shippingAddress =
+      'Shipping address is required for merchandise orders'
   }
 
   // ── Step 2: session time-conflict detection ───────────────────────────────
   errors.sessions = ''
-  const selected = sessions.filter((s) => formState.selectedSessionIds.includes(s.id))
+  const selected = sessions.filter((s) =>
+    formState.selectedSessionIds.includes(s.id),
+  )
   outer: for (let i = 0; i < selected.length; i++) {
     for (let j = i + 1; j < selected.length; j++) {
       if (
@@ -165,7 +183,8 @@ const validateField = (fieldName, value) => {
   if (!value.trim()) {
     if (fieldName === 'shippingAddress') {
       if (!hasMerchandiseSelected.value) return
-      errors.shippingAddress = 'Shipping address is required for merchandise orders'
+      errors.shippingAddress =
+        'Shipping address is required for merchandise orders'
       return
     }
     errors[fieldName] = 'This field is required'
