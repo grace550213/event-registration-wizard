@@ -59,7 +59,7 @@ const remainingSpots = computed(() => {
 
 const buttonClasses = computed(() => {
   if (props.isDisabled) {
-    return 'border-solid border-1 border-neutral-muted bg-surface-l1 text-neutral-muted cursor-not-allowed'
+    return 'border-solid border-1 border-neutral-muted bg-surface-l2 text-neutral-muted cursor-not-allowed'
   }
 
   return props.isSelected

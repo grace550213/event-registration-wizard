@@ -35,7 +35,7 @@ const getCapacityText = () => {
   return t('sessionSelection.remaining', { count: remaining() })
 }
 
-const getRemainingPercent = () => (remaining() <= 0 ? 0 : Math.round(remainingRatio() * 100))
+const getCapacityPercent = () => (remaining() <= 0 ? 100 : Math.round(100 - remainingRatio() * 100))
 
 // High ratio = many spots left = safe (brand); low ratio = few spots = warning (orange)
 const getCapacityClasses = () => {
@@ -58,7 +58,7 @@ const handleClick = () => {
     class="session-card w-full text-left rounded-[6px] border-solid transition-all duration-200 p-4"
     :class="[
       isDisabled
-        ? 'border-1 border-neutral-muted bg-danger-quiet text-neutral-muted cursor-not-allowed'
+        ? 'border-1 border-neutral-muted bg-surface-l2 text-neutral-muted cursor-not-allowed'
         : isSelected
           ? 'border-2 border-brand-emphasis bg-brand-muted-rest text-neutral'
           : 'border-1 border-neutral-muted bg-surface-l0 text-neutral hover:border-brand-emphasis',
@@ -84,7 +84,7 @@ const handleClick = () => {
 
     <div class="mb-1">
       <div class="h-2 w-full overflow-hidden rounded-full bg-surface-l2">
-        <div class="h-full rounded-full" :class="getProgressClasses()" :style="`width: ${getRemainingPercent()}%`" />
+        <div class="h-full rounded-full" :class="getProgressClasses()" :style="`width: ${getCapacityPercent()}%`" />
       </div>
     </div>
 
