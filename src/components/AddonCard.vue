@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from '@/i18n'
+import { formatCurrency } from '@/utils/currency'
 
 const props = defineProps({
   addon: {
@@ -55,12 +56,12 @@ const remainingSpots = computed(() => {
 
 const buttonClasses = computed(() => {
   if (props.isDisabled) {
-    return 'border-danger-emphasis bg-surface-l1 text-neutral-muted cursor-not-allowed'
+    return 'border-solid border-1 border-neutral-muted bg-surface-l1 text-neutral-muted cursor-not-allowed'
   }
 
   return props.isSelected
-    ? 'border-2 border-brand-emphasis bg-brand-muted-rest text-neutral'
-    : 'border border-neutral-muted bg-surface-l0 text-neutral hover:border-brand-emphasis'
+    ? 'border-solid border-2 border-brand-emphasis bg-brand-muted-rest text-neutral'
+    : 'border-solid border-1 border-neutral-muted bg-surface-l0 text-neutral hover:border-brand-emphasis'
 })
 </script>
 
@@ -82,7 +83,7 @@ const buttonClasses = computed(() => {
         </p>
       </div>
       <span class="text-subtitle1 text-brand-emphasis">
-        ${{ addon.price }}
+        {{ formatCurrency(addon.price) }}
       </span>
     </div>
 

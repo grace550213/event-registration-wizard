@@ -1,11 +1,16 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, watch, nextTick } from 'vue'
 import AttendeeStep from '@/components/AttendeeStep.vue'
 import SessionSelection from '@/components/SessionSelection.vue'
 import AddonsStep from '@/components/AddonsStep.vue'
 import ReviewStep from '@/components/ReviewStep.vue'
 
 const currentStep = ref(1)
+
+watch(currentStep, async () => {
+  await nextTick()
+  window.scrollTo({ top: 0, behavior: 'instant' })
+})
 
 /** Step 1 complete → advance to Step 2 */
 const handleAttendeeStepComplete = () => {
@@ -56,28 +61,15 @@ const handleHome = () => {
 
 <template>
   <div>
-    <AttendeeStep
-      v-if="currentStep === 1"
-      @complete="handleAttendeeStepComplete"
-    />
+    <AttendeeStep v-if="currentStep === 1" @complete="handleAttendeeStepComplete" />
 
-    <SessionSelection
-      v-else-if="currentStep === 2"
-      @complete="handleSessionStepComplete"
-      @previous="handleSessionStepPrevious"
-    />
+    <SessionSelection v-else-if="currentStep === 2" @complete="handleSessionStepComplete"
+      @previous="handleSessionStepPrevious" />
 
-    <AddonsStep
-      v-else-if="currentStep === 3"
-      @complete="handleAddonsStepComplete"
-      @previous="handleAddonsStepPrevious"
-    />
+    <AddonsStep v-else-if="currentStep === 3" @complete="handleAddonsStepComplete"
+      @previous="handleAddonsStepPrevious" />
 
-    <ReviewStep
-      v-else-if="currentStep === 4"
-      @previous="handleReviewStepPrevious"
-      @navigate-to-step="handleNavigateToStep"
-      @home="handleHome"
-    />
+    <ReviewStep v-else-if="currentStep === 4" @previous="handleReviewStepPrevious"
+      @navigate-to-step="handleNavigateToStep" @home="handleHome" />
   </div>
 </template>

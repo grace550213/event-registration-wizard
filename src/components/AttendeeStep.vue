@@ -58,11 +58,11 @@ watch(hasMerchandiseSelected, (nowSelected) => {
 </script>
 
 <template>
-  <QLayout view="hHh lR fFf">
+  <q-layout>
     <StepHeader />
 
-    <QPageContainer>
-      <QPage class="flex flex-col">
+    <q-page-container>
+      <q-page class="flex flex-col">
         <div class="h-px divider-default border-b-none border-x-none border-t border-solid" />
 
         <div class="px-12 py-6 bg-surface-l0">
@@ -73,18 +73,11 @@ watch(hasMerchandiseSelected, (nowSelected) => {
 
         <div class="flex-1 px-12 py-8 overflow-y-auto bg-surface-l0">
           <div class="max-w-[1200px] mx-auto flex flex-col gap-8">
-            <TicketSelector
-              :model-value="formState.selectedTicketId"
-              @update:model-value="selectTicket"
-            />
+            <TicketSelector :model-value="formState.selectedTicketId" @update:model-value="selectTicket" />
 
-            <AttendeeForm
-              :model-value="formState.attendeeInfo"
-              :errors="errors"
-              :shipping-required="hasMerchandiseSelected"
-              @update-field="handleFieldUpdate"
-              @field-blur="handleFieldBlur"
-            />
+            <AttendeeForm :model-value="formState.attendeeInfo" :errors="errors"
+              :shipping-required="hasMerchandiseSelected" @update-field="handleFieldUpdate"
+              @field-blur="handleFieldBlur" />
           </div>
         </div>
 
@@ -92,18 +85,13 @@ watch(hasMerchandiseSelected, (nowSelected) => {
 
         <div class="px-12 py-4 bg-surface-l0 border-t border-neutral-muted">
           <div class="max-w-[1200px] mx-auto">
-            <ActionBar
-              :is-next-disabled="false"
-              :is-previous-hidden="true"
-              :is-loading="isLoading"
-              :next-label="t('actionBar.nextStepLabel')"
-              @next="handleNext"
-            />
+            <ActionBar :is-next-disabled="false" :is-previous-hidden="true" :is-loading="isLoading"
+              :next-label="t('actionBar.nextStepLabel')" @next="handleNext" />
           </div>
         </div>
-      </QPage>
-    </QPageContainer>
-  </QLayout>
+      </q-page>
+    </q-page-container>
+  </q-layout>
 </template>
 
 <style scoped>

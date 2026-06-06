@@ -1,5 +1,6 @@
 <script setup>
 import { useI18n } from '@/i18n'
+import { formatCurrency } from '@/utils/currency'
 
 const props = defineProps({
   ticketName: {
@@ -33,16 +34,10 @@ const props = defineProps({
 })
 
 const { t } = useI18n()
-
-const formatCurrency = (value) =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(value)
 </script>
 
 <template>
-  <section class="order-summary rounded-[14px] border border-neutral-muted bg-surface-l1 p-6">
+  <section class="rounded-[14px] border border-neutral-muted bg-surface-l1 p-6">
     <h3 class="text-subtitle1 font-semibold text-neutral mb-4">{{ t('addons.orderSummary') }}</h3>
 
     <div class="space-y-3 text-sm text-neutral-muted border-b border-neutral-muted pb-4 mb-4">
@@ -77,18 +72,14 @@ const formatCurrency = (value) =>
       <span class="ml-auto">-{{ formatCurrency(workshopDiscount) }}</span>
     </div>
 
-     <div class="h-px my-4 divider-muted border-b-none border-x-none border-t border-solid" />
+    <div class="h-px my-4 divider-muted border-b-none border-x-none border-t border-solid" />
 
     <!-- Total -->
-      <div class="flex items-center justify-between font-semibold text-neutral">
-        <span>{{ t('addons.total') }}</span>
-        <span class="ml-auto">{{ formatCurrency(total) }}</span>
-      </div>
+    <div class="flex items-center justify-between font-semibold text-neutral">
+      <span>{{ t('addons.total') }}</span>
+      <span class="ml-auto">{{ formatCurrency(total) }}</span>
+    </div>
   </section>
 </template>
 
-<style scoped>
-.order-summary {
-  min-width: 320px;
-}
-</style>
+<style scoped></style>

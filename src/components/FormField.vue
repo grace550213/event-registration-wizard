@@ -1,23 +1,8 @@
 <script setup>
-import { QInput } from 'quasar'
+import { useI18n } from '@/i18n'
 
-/**
- * FormField component - Reusable form input with label and error handling
- *
- * Props:
- * - modelValue: Current input value
- * - label: Field label text
- * - placeholder: Input placeholder text
- * - type: Input type (text, email, tel, etc.)
- * - required: Whether field is required
- * - error: Error message to display
- * - hint: Helper text below input
- * - isOptional: Whether to show "(Optional)" in label
- *
- * Emits:
- * - update:modelValue: When input value changes
- * - blur: When input loses focus
- */
+const { t } = useI18n()
+
 defineProps({
   modelValue: {
     type: String,
@@ -61,27 +46,19 @@ defineEmits(['update:modelValue', 'blur'])
   <div class="form-field flex flex-col gap-1.5">
     <label :class="['text-sm font-medium', error ? 'text-danger' : 'text-neutral']">
       {{ label }}
-      <span v-if="isOptional" class="text-neutral-muted">(Optional)</span>
+      <span v-if="isOptional" class="text-neutral-muted">{{ t('attendeeInfo.fields.shippingAddress.optional') }}</span>
       <span v-else-if="required" class="text-danger">*</span>
     </label>
 
-    <QInput
-      :model-value="modelValue"
-      :type="type"
-      :placeholder="placeholder"
-      :error="!!error"
-      outlined
-      dense
-      hide-bottom-space
-      class="form-input"
-      input-class="text-sm font-normal text-neutral placeholder:text-neutral-quiet"
-      :style="{ minHeight: '48px' }"
-      @update:model-value="$emit('update:modelValue', $event)"
-      @blur="$emit('blur')"
-    />
+    <div>
+      <q-input :model-value="modelValue" :type="type" :placeholder="placeholder" :error="!!error" outlined dense
+        hide-bottom-space class="form-input"
+        input-class="text-sm font-normal text-neutral placeholder:text-neutral-quiet" :style="{ minHeight: '48px' }"
+        @update:model-value="$emit('update:modelValue', $event)" @blur="$emit('blur')" />
 
-    <span v-if="error" class="text-xs text-danger">{{ error }}</span>
-    <span v-else-if="hint" class="text-xs text-neutral-muted">{{ hint }}</span>
+      <span v-if="error" class="text-xs text-danger">{{ error }}</span>
+      <span v-else-if="hint" class="text-xs text-neutral-muted">{{ hint }}</span>
+    </div>
   </div>
 </template>
 
@@ -108,16 +85,14 @@ defineEmits(['update:modelValue', 'blur'])
   border-color: var(--bg-danger-emphasis-rest);
 }
 
-:deep(.q-field__native,
-.q-field__input) {
+:deep(.q-field__native, .q-field__input) {
   color: var(--text-neutral-default);
   font-size: 0.9375rem;
   line-height: 1.5rem;
   font-weight: 400;
 }
 
-:deep(.q-field__native::placeholder,
-.q-field__input::placeholder) {
+:deep(.q-field__native::placeholder, .q-field__input::placeholder) {
   color: var(--text-neutral-quiet);
   font-weight: 400;
 }
