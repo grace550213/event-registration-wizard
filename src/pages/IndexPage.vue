@@ -2,11 +2,12 @@
 import { ref } from 'vue'
 import AttendeeStep from '@/components/AttendeeStep.vue'
 import SessionSelection from '@/components/SessionSelection.vue'
+import AddonsStep from '@/components/AddonsStep.vue'
 
 /**
  * IndexPage - Main registration wizard page
  *
- * Displays Step 1 and Step 2 as part of the registration wizard.
+ * Displays Step 1, Step 2, and Step 3 as part of the registration wizard.
  */
 
 const currentStep = ref(1)
@@ -40,6 +41,18 @@ const handleSessionStepComplete = (data) => {
 const handleSessionStepPrevious = () => {
   currentStep.value = 1
 }
+
+const handleAddonsStepComplete = (data) => {
+  registrationData.value = {
+    ...registrationData.value,
+    addons: data.addons,
+  }
+  currentStep.value = 4
+}
+
+const handleAddonsStepPrevious = () => {
+  currentStep.value = 2
+}
 </script>
 
 <template>
@@ -52,8 +65,14 @@ const handleSessionStepPrevious = () => {
       @previous="handleSessionStepPrevious"
     />
 
+    <AddonsStep
+      v-else-if="currentStep === 3"
+      @complete="handleAddonsStepComplete"
+      @previous="handleAddonsStepPrevious"
+    />
+
     <div v-else class="q-pa-lg text-center text-neutral-muted">
-      Step 3 content placeholder
+      Step 4 content placeholder
     </div>
   </div>
 </template>

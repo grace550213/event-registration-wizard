@@ -49,11 +49,11 @@ const selectDate = (dateString) => {
     <button
       v-for="date in dates"
       :key="date"
-      class="date-tab px-4 py-2 rounded-[8px] text-sm font-medium transition-all duration-150"
+      class="date-tab px-4 py-2 rounded-[8px] border-none text-sm font-medium transition-all duration-150"
       :class="[
         isDateSelected(date)
           ? 'bg-brand-emphasis-rest text-inverse'
-          : 'text-neutral-muted hover:bg-surface-l0',
+          : 'bg-surface-l2 text-neutral-muted hover:bg-surface-l0',
       ]"
       @click="selectDate(date)"
     >
@@ -65,6 +65,5 @@ const selectDate = (dateString) => {
 <style scoped>
 .date-tab {
   transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  border: none;
 }
 </style>

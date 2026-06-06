@@ -85,7 +85,6 @@ defineEmits(['next', 'previous'])
 }
 :deep(.btn-previous),
 :deep(.btn-next) {
-  min-width: 150px;
   padding: 0.75rem 1.5rem;
   font-weight: 600;
   border-radius: 0.75rem;

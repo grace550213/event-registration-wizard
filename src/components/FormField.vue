@@ -59,7 +59,7 @@ defineEmits(['update:modelValue', 'blur'])
 
 <template>
   <div class="form-field flex flex-col gap-1.5">
-    <label class="text-sm font-medium text-neutral-default">
+    <label :class="['text-sm font-medium', error ? 'text-danger' : 'text-neutral']">
       {{ label }}
       <span v-if="isOptional" class="text-neutral-muted">(Optional)</span>
       <span v-else-if="required" class="text-danger">*</span>
@@ -74,7 +74,7 @@ defineEmits(['update:modelValue', 'blur'])
       dense
       hide-bottom-space
       class="form-input"
-      input-class="text-sm font-normal text-neutral-default placeholder:text-neutral-quiet"
+      input-class="text-sm font-normal text-neutral placeholder:text-neutral-quiet"
       :style="{ minHeight: '48px' }"
       @update:model-value="$emit('update:modelValue', $event)"
       @blur="$emit('blur')"

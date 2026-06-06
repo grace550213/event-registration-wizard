@@ -31,6 +31,10 @@ const props = defineProps({
     type: Object,
     default: () => ({}),
   },
+  shippingRequired: {
+    type: Boolean,
+    default: false,
+  },
 })
 
 const emit = defineEmits(['update-field', 'field-blur'])
@@ -111,9 +115,11 @@ const handleFieldBlur = (fieldName) => {
           :label="t('attendeeInfo.fields.shippingAddress.label')"
           :placeholder="t('attendeeInfo.fields.shippingAddress.placeholder')"
           type="text"
-          :required="false"
-          :is-optional="true"
+          :required="shippingRequired"
+          :is-optional="!shippingRequired"
+          :error="errors.shippingAddress"
           @update:model-value="updateField('shippingAddress', $event)"
+          @blur="handleFieldBlur('shippingAddress')"
         />
       </div>
     </div>

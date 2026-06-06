@@ -48,7 +48,7 @@
       case 'frontend':
         return 'bg-yellow-200 text-yellow-900 text-xs font-medium px-3 py-1 rounded-full'
       default:
-        return 'bg-surface-l2 text-neutral-default text-xs font-medium px-3 py-1 rounded-full'
+        return 'bg-surface-l2 text-neutral text-xs font-medium px-3 py-1 rounded-full'
     }
   }
 
@@ -121,18 +121,18 @@
   <button
     class="session-card w-full text-left rounded-[6px] border transition-all duration-200"
     :class="[
-      'q-pa-md',
+      'p-4',
       isDisabled
         ? 'border-danger-emphasis bg-danger-quiet text-neutral-muted cursor-not-allowed'
         : isSelected
-          ? 'border-2 border-brand-emphasis bg-brand-muted-rest text-neutral-default'
-          : 'border border-neutral-muted bg-surface-l0 text-neutral-default hover:border-brand-emphasis',
+          ? 'border-2 border-brand-emphasis bg-brand-muted-rest text-neutral'
+          : 'border border-neutral-muted bg-surface-l0 text-neutral hover:border-brand-emphasis',
     ]"
     :disabled="isDisabled"
     @click="handleClick"
   >
     <!-- Top section: Badge and Checkbox -->
-    <div class="row items-start justify-between gap-3 q-mb-sm">
+    <div class="row items-start justify-between gap-3 mb-2">
       <div :class="getTrackClasses()">
         {{ session.track.toUpperCase() }}
       </div>
@@ -155,22 +155,22 @@
     </div>
 
     <!-- Session Title -->
-    <h4 class="text-subtitle1 text-neutral q-mb-xs line-clamp-2">
+    <h4 class="text-subtitle1 text-neutral mb-1 line-clamp-2">
       {{ session.title }}
     </h4>
 
     <!-- Speaker Info -->
-    <div class="text-sm text-neutral-muted q-mb-xs">
+    <div class="text-sm text-neutral-muted mb-1">
       {{ session.speaker }}, {{ session.speakerTitle }}
     </div>
 
     <!-- Time and Description -->
-    <div class="text-xs text-neutral-quiet q-mb-xs">
+    <div class="text-xs text-neutral-quiet mb-1">
       {{ formatTimeRange() }}
     </div>
 
     <!-- Progress and Capacity -->
-    <div class="q-mb-xs">
+    <div class="mb-1">
       <div class="h-2 w-full overflow-hidden rounded-full bg-surface-l2">
         <div
           class="h-full rounded-full"

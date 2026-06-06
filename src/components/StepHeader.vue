@@ -13,13 +13,13 @@ const { locale, availableLocales, setLocale, t } = useI18n()
         <img :src="logo" alt="Event logo" class="logo-image" />
       </div>
 
-      <h1 class="text-h4 font-semibold text-neutral-default leading-none">{{ event.name }}</h1>
+      <h1 class="text-h4 font-semibold text-neutral leading-none">{{ event.name }}</h1>
     </div>
 
     <div class="flex items-center gap-3 text-sm text-neutral-muted">
       <span>{{ t('language.label') }}</span>
       <select
-        class="rounded border border-neutral-muted bg-surface-l1 px-3 py-2 text-neutral-default"
+        class="rounded border border-neutral-muted bg-surface-l1 px-3 py-2 text-neutral"
         :value="locale"
         @change="setLocale($event.target.value)"
       >

@@ -11,6 +11,11 @@ const formState = reactive({
     jobTitle: '',
     shippingAddress: '',
   },
+  selectedAddons: {
+    workshops: [],
+    meals: [],
+    merchandise: {},
+  },
 })
 
 const errors = reactive({
@@ -19,7 +24,14 @@ const errors = reactive({
   phone: '',
   company: '',
   jobTitle: '',
+  shippingAddress: '',
 })
+
+const hasMerchandiseSelected = computed(() =>
+  Object.values(formState.selectedAddons.merchandise).some(
+    (item) => item.quantity > 0,
+  ),
+)
 
 const isFormValid = computed(() => {
   return (
@@ -28,7 +40,8 @@ const isFormValid = computed(() => {
     formState.attendeeInfo.email.trim() &&
     formState.attendeeInfo.phone.trim() &&
     formState.attendeeInfo.company.trim() &&
-    formState.attendeeInfo.jobTitle.trim()
+    formState.attendeeInfo.jobTitle.trim() &&
+    (!hasMerchandiseSelected.value || formState.attendeeInfo.shippingAddress.trim())
   )
 })
 
@@ -41,6 +54,9 @@ const validateField = (fieldName, value) => {
   errors[fieldName] = ''
 
   if (!value.trim()) {
+    if (fieldName === 'shippingAddress' && !hasMerchandiseSelected.value) {
+      return
+    }
     errors[fieldName] = 'This field is required'
     return
   }
@@ -94,6 +110,63 @@ const selectSession = (sessionId) => {
 }
 
 /**
+ * Toggle a workshop add-on
+ * @param {string} addonId - ID of the workshop to toggle
+ */
+const selectWorkshopAddon = (addonId) => {
+  const index = formState.selectedAddons.workshops.indexOf(addonId)
+  if (index === -1) {
+    formState.selectedAddons.workshops.push(addonId)
+  } else {
+    formState.selectedAddons.workshops.splice(index, 1)
+  }
+}
+
+/**
+ * Toggle a meal add-on
+ * @param {string} addonId - ID of the meal to toggle
+ */
+const toggleMealAddon = (addonId) => {
+  const index = formState.selectedAddons.meals.indexOf(addonId)
+  if (index === -1) {
+    formState.selectedAddons.meals.push(addonId)
+  } else {
+    formState.selectedAddons.meals.splice(index, 1)
+  }
+}
+
+/**
+ * Update merchandise add-on quantity
+ * @param {string} addonId - ID of the merchandise item
+ * @param {number} quantity - Desired quantity
+ */
+const setMerchandiseQuantity = (addonId, quantity) => {
+  const normalized = Math.max(0, quantity)
+  if (!formState.selectedAddons.merchandise[addonId]) {
+    formState.selectedAddons.merchandise[addonId] = {
+      quantity: 0,
+      size: '',
+    }
+  }
+  formState.selectedAddons.merchandise[addonId].quantity = normalized
+}
+
+/**
+ * Update merchandise add-on size
+ * @param {string} addonId - ID of the merchandise item
+ * @param {string} size - Size selection
+ */
+const setMerchandiseSize = (addonId, size) => {
+  if (!formState.selectedAddons.merchandise[addonId]) {
+    formState.selectedAddons.merchandise[addonId] = {
+      quantity: 0,
+      size: '',
+    }
+  }
+  formState.selectedAddons.merchandise[addonId].size = size
+}
+
+/**
  * Reset form to initial state
  */
 const resetForm = () => {
@@ -107,6 +180,11 @@ const resetForm = () => {
     jobTitle: '',
     shippingAddress: '',
   }
+  formState.selectedAddons = {
+    workshops: [],
+    meals: [],
+    merchandise: {},
+  }
   Object.keys(errors).forEach((key) => {
     errors[key] = ''
   })
@@ -117,9 +195,14 @@ export function useRegistrationForm() {
     formState,
     errors,
     isFormValid,
+    hasMerchandiseSelected,
     updateAttendeeInfo,
     selectTicket,
     selectSession,
+    selectWorkshopAddon,
+    toggleMealAddon,
+    setMerchandiseQuantity,
+    setMerchandiseSize,
     validateField,
     resetForm,
   }
