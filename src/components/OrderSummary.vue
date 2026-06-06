@@ -49,32 +49,32 @@ const formatCurrency = (value) =>
       <!-- Ticket -->
       <div class="flex items-center justify-between gap-2">
         <span>{{ ticketName }} {{ t('addons.ticket') }}</span>
-        <span>{{ formatCurrency(ticketPrice) }}</span>
+        <span class="ml-auto">{{ formatCurrency(ticketPrice) }}</span>
       </div>
 
       <!-- Workshops -->
       <div v-for="workshop in selectedWorkshops" :key="workshop.id" class="flex items-center justify-between gap-2">
-        <span class="text-xs">{{ workshop.name }}</span>
-        <span>{{ formatCurrency(workshop.price) }}</span>
+        <span>{{ workshop.name }}</span>
+        <span class="ml-auto">{{ formatCurrency(workshop.price) }}</span>
       </div>
 
       <!-- Meals -->
       <div v-for="meal in selectedMeals" :key="meal.id" class="flex items-center justify-between gap-2">
-        <span class="text-xs">{{ meal.name }}</span>
-        <span>{{ formatCurrency(meal.price) }}</span>
+        <span>{{ meal.name }}</span>
+        <span class="ml-auto">{{ formatCurrency(meal.price) }}</span>
       </div>
 
       <!-- Merchandise -->
       <div v-for="item in selectedMerchandise" :key="item.id" class="flex items-center justify-between gap-2">
-        <span class="text-xs">{{ item.name }} ×{{ item.quantity }}</span>
-        <span>{{ formatCurrency(item.price * item.quantity) }}</span>
+        <span>{{ item.name }} ×{{ item.quantity }}</span>
+        <span class="ml-auto">{{ formatCurrency(item.price * item.quantity) }}</span>
       </div>
     </div>
 
     <!-- Discount -->
     <div v-if="workshopDiscount > 0" class="flex items-center justify-between text-sm text-brand-emphasis">
       <span>{{ t('addons.workshopDiscount') }}</span>
-      <span>-{{ formatCurrency(workshopDiscount) }}</span>
+      <span class="ml-auto">-{{ formatCurrency(workshopDiscount) }}</span>
     </div>
 
      <div class="h-px my-4 divider-muted border-b-none border-x-none border-t border-solid" />
@@ -82,7 +82,7 @@ const formatCurrency = (value) =>
     <!-- Total -->
       <div class="flex items-center justify-between font-semibold text-neutral">
         <span>{{ t('addons.total') }}</span>
-        <span>{{ formatCurrency(total) }}</span>
+        <span class="ml-auto">{{ formatCurrency(total) }}</span>
       </div>
   </section>
 </template>

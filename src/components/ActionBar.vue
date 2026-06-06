@@ -1,5 +1,4 @@
 <script setup>
-import { QBtn, QLinearProgress } from 'quasar'
 
 /**
  * ActionBar component - Navigation buttons for registration steps
@@ -44,7 +43,7 @@ defineEmits(['next', 'previous'])
 <template>
   <div class="action-bar flex items-center justify-between bg-surface-l0 border-t border-neutral-muted">
     <!-- Loading Progress -->
-    <QLinearProgress
+    <q-linear-progress
       v-if="isLoading"
       indeterminate
       color="brand"
@@ -52,7 +51,7 @@ defineEmits(['next', 'previous'])
     />
 
     <!-- Previous Button -->
-    <QBtn
+    <q-btn
       v-if="!isPreviousHidden"
       :label="previousLabel"
       no-caps
@@ -65,7 +64,7 @@ defineEmits(['next', 'previous'])
     <div v-else />
 
     <!-- Next Button -->
-    <QBtn
+    <q-btn
       :label="nextLabel"
       color="accent"
       class="btn-next rounded-[10px]"

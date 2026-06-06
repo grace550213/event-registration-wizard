@@ -15,6 +15,10 @@
       type: String,
       default: '',
     },
+    error: {
+      type: String,
+      default: '',
+    },
   })
 
   const emit = defineEmits(['update:quantity', 'update:size'])
@@ -122,10 +126,10 @@
     </div>
 
     <div
-      v-if="quantity > 0 && hasSizes && !size"
+      v-if="error"
       class="text-xs text-danger font-medium"
     >
-      {{ t('addons.sizeRequired') }}
+      {{ error }}
     </div>
 
     <div

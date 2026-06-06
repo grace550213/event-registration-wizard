@@ -1,6 +1,5 @@
 <script setup>
   import { computed, ref } from 'vue'
-  import { QLayout, QPageContainer, QPage } from 'quasar'
   import { addons } from '@/mocks/addons'
   import { sessions } from '@/mocks/sessions'
   import { event } from '@/mocks/event'
@@ -17,12 +16,21 @@
   const emit = defineEmits(['complete', 'previous'])
   const {
     formState,
+    errors,
     selectWorkshopAddon,
     toggleMealAddon,
     setMerchandiseQuantity,
     setMerchandiseSize,
     hasMerchandiseSelected,
   } = useRegistrationForm()
+
+  // Clear merchandise size error as soon as user picks a size
+  const handleSizeUpdate = (itemId, value) => {
+    setMerchandiseSize(itemId, value)
+    if (errors.merchandise[itemId]) {
+      errors.merchandise[itemId] = ''
+    }
+  }
   const { t } = useI18n()
 
   const isLoading = ref(false)
@@ -222,12 +230,8 @@
                   </button>
                 </div>
 
-                <!-- Shipping Banner (shown when merchandise category selected and items added) -->
-                <div
-                  v-if="
-                    selectedCategory === 'merchandise' && hasMerchandiseSelected
-                  "
-                >
+                <!-- Shipping Banner (shown whenever any merchandise is in the cart) -->
+                <div v-if="hasMerchandiseSelected">
                   <ShippingBanner />
                 </div>
 
@@ -262,12 +266,9 @@
                       :item="item"
                       :quantity="merchandiseSelection[item.id]?.quantity ?? 0"
                       :size="merchandiseSelection[item.id]?.size ?? ''"
-                      @update:quantity="
-                        (value) => setMerchandiseQuantity(item.id, value)
-                      "
-                      @update:size="
-                        (value) => setMerchandiseSize(item.id, value)
-                      "
+                      :error="errors.merchandise[item.id] || ''"
+                      @update:quantity="(value) => setMerchandiseQuantity(item.id, value)"
+                      @update:size="(value) => handleSizeUpdate(item.id, value)"
                     />
                   </template>
                 </div>

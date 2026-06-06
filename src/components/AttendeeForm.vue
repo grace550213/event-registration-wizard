@@ -5,27 +5,23 @@ import { useI18n } from '@/i18n'
 const { t } = useI18n()
 
 /**
- * AttendeeForm component - Displays all attendee information fields
+ * Attendee information form — all five required fields plus conditional shipping address.
  *
- * Props:
- * - modelValue: Object containing attendee info
- * - errors: Object containing field errors
+ * @prop {Object}  modelValue     - Attendee info object
+ * @prop {Object}  errors         - Per-field error message strings
+ * @prop {boolean} shippingRequired - True when merchandise is selected in Step 3
  *
- * Emits:
- * - update-field: When a field value changes
- * - field-blur: When a field loses focus
+ * @emits update-field  - { fieldName, value } when a field value changes
+ * @emits field-blur    - fieldName when a field loses focus (triggers validation)
  */
 const props = defineProps({
   modelValue: {
     type: Object,
     required: true,
-    validator: (value) =>
-      value.fullName !== undefined &&
-      value.email !== undefined &&
-      value.phone !== undefined &&
-      value.company !== undefined &&
-      value.jobTitle !== undefined &&
-      value.shippingAddress !== undefined,
+    validator: (v) =>
+      ['fullName', 'email', 'phone', 'company', 'jobTitle', 'shippingAddress'].every(
+        (k) => k in v,
+      ),
   },
   errors: {
     type: Object,
@@ -39,29 +35,25 @@ const props = defineProps({
 
 const emit = defineEmits(['update-field', 'field-blur'])
 
-const updateField = (fieldName, value) => {
-  emit('update-field', { fieldName, value })
-}
-
-const handleFieldBlur = (fieldName) => {
-  emit('field-blur', fieldName)
-}
+const updateField = (fieldName, value) => emit('update-field', { fieldName, value })
+const handleBlur = (fieldName) => emit('field-blur', fieldName)
 </script>
 
 <template>
   <section class="attendee-form flex flex-col gap-6">
     <h3 class="text-h3 text-neutral">{{ t('attendeeInfo.title') }}</h3>
 
-    <div class="form-grid flex flex-col gap-6">
-      <div class="form-row grid grid-cols-2 gap-4">
+    <div class="flex flex-col gap-6">
+      <div class="grid grid-cols-2 gap-4">
         <FormField
           :model-value="modelValue.fullName"
           :label="t('attendeeInfo.fields.fullName.label')"
           :placeholder="t('attendeeInfo.fields.fullName.placeholder')"
           type="text"
-          :required="false"
+          :required="true"
           :error="errors.fullName"
           @update:model-value="updateField('fullName', $event)"
+          @blur="handleBlur('fullName')"
         />
 
         <FormField
@@ -69,21 +61,23 @@ const handleFieldBlur = (fieldName) => {
           :label="t('attendeeInfo.fields.email.label')"
           :placeholder="t('attendeeInfo.fields.email.placeholder')"
           type="email"
-          :required="false"
+          :required="true"
           :error="errors.email"
           @update:model-value="updateField('email', $event)"
+          @blur="handleBlur('email')"
         />
       </div>
 
-      <div class="form-row grid grid-cols-2 gap-4">
+      <div class="grid grid-cols-2 gap-4">
         <FormField
           :model-value="modelValue.phone"
           :label="t('attendeeInfo.fields.phone.label')"
           :placeholder="t('attendeeInfo.fields.phone.placeholder')"
           type="tel"
-          :required="false"
+          :required="true"
           :error="errors.phone"
           @update:model-value="updateField('phone', $event)"
+          @blur="handleBlur('phone')"
         />
 
         <FormField
@@ -91,25 +85,27 @@ const handleFieldBlur = (fieldName) => {
           :label="t('attendeeInfo.fields.company.label')"
           :placeholder="t('attendeeInfo.fields.company.placeholder')"
           type="text"
-          :required="false"
+          :required="true"
           :error="errors.company"
           @update:model-value="updateField('company', $event)"
+          @blur="handleBlur('company')"
         />
       </div>
 
-      <div class="form-row grid grid-cols-1 gap-4">
+      <div class="grid grid-cols-1 gap-4">
         <FormField
           :model-value="modelValue.jobTitle"
           :label="t('attendeeInfo.fields.jobTitle.label')"
           :placeholder="t('attendeeInfo.fields.jobTitle.placeholder')"
           type="text"
-          :required="false"
+          :required="true"
           :error="errors.jobTitle"
           @update:model-value="updateField('jobTitle', $event)"
+          @blur="handleBlur('jobTitle')"
         />
       </div>
 
-      <div class="form-row grid grid-cols-1 gap-4">
+      <div class="grid grid-cols-1 gap-4">
         <FormField
           :model-value="modelValue.shippingAddress"
           :label="t('attendeeInfo.fields.shippingAddress.label')"
@@ -119,7 +115,7 @@ const handleFieldBlur = (fieldName) => {
           :is-optional="!shippingRequired"
           :error="errors.shippingAddress"
           @update:model-value="updateField('shippingAddress', $event)"
-          @blur="handleFieldBlur('shippingAddress')"
+          @blur="handleBlur('shippingAddress')"
         />
       </div>
     </div>
@@ -131,12 +127,8 @@ const handleFieldBlur = (fieldName) => {
   width: 100%;
 }
 
-.form-row {
-  width: 100%;
-}
-
 @media (max-width: 768px) {
-  .form-row {
+  .grid-cols-2 {
     grid-template-columns: 1fr;
   }
 }

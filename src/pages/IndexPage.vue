@@ -3,61 +3,63 @@ import { ref } from 'vue'
 import AttendeeStep from '@/components/AttendeeStep.vue'
 import SessionSelection from '@/components/SessionSelection.vue'
 import AddonsStep from '@/components/AddonsStep.vue'
-
-/**
- * IndexPage - Main registration wizard page
- *
- * Displays Step 1, Step 2, and Step 3 as part of the registration wizard.
- */
+import ReviewStep from '@/components/ReviewStep.vue'
 
 const currentStep = ref(1)
-const registrationData = ref({
-  selectedTicket: null,
-  attendeeInfo: null,
-  sessions: null,
-  addons: null,
-})
 
-/**
- * Handle completion of attendee step
- */
-const handleAttendeeStepComplete = (data) => {
-  registrationData.value = {
-    ...registrationData.value,
-    selectedTicket: data.selectedTicket,
-    attendeeInfo: data.attendeeInfo,
-  }
+/** Step 1 complete → advance to Step 2 */
+const handleAttendeeStepComplete = () => {
   currentStep.value = 2
 }
 
-const handleSessionStepComplete = (data) => {
-  registrationData.value = {
-    ...registrationData.value,
-    sessions: data.selectedSessionIds,
-  }
+/** Step 2 complete → advance to Step 3 */
+const handleSessionStepComplete = () => {
   currentStep.value = 3
 }
 
+/** Step 2 back → return to Step 1 */
 const handleSessionStepPrevious = () => {
   currentStep.value = 1
 }
 
-const handleAddonsStepComplete = (data) => {
-  registrationData.value = {
-    ...registrationData.value,
-    addons: data.addons,
-  }
+/** Step 3 complete → advance to Step 4 */
+const handleAddonsStepComplete = () => {
   currentStep.value = 4
 }
 
+/** Step 3 back → return to Step 2 */
 const handleAddonsStepPrevious = () => {
   currentStep.value = 2
+}
+
+/** Step 4 back → return to Step 3 */
+const handleReviewStepPrevious = () => {
+  currentStep.value = 3
+}
+
+/**
+ * Allows the review page to jump directly to any step for editing.
+ * @param {number} step - Target step number (1–3)
+ */
+const handleNavigateToStep = (step) => {
+  currentStep.value = step
+}
+
+/**
+ * Called after a successful submission when the user clicks "Back to Home".
+ * Form state is already reset by SuccessScreen; just return to Step 1.
+ */
+const handleHome = () => {
+  currentStep.value = 1
 }
 </script>
 
 <template>
   <div>
-    <AttendeeStep v-if="currentStep === 1" @complete="handleAttendeeStepComplete" />
+    <AttendeeStep
+      v-if="currentStep === 1"
+      @complete="handleAttendeeStepComplete"
+    />
 
     <SessionSelection
       v-else-if="currentStep === 2"
@@ -71,8 +73,11 @@ const handleAddonsStepPrevious = () => {
       @previous="handleAddonsStepPrevious"
     />
 
-    <div v-else class="q-pa-lg text-center text-neutral-muted">
-      Step 4 content placeholder
-    </div>
+    <ReviewStep
+      v-else-if="currentStep === 4"
+      @previous="handleReviewStepPrevious"
+      @navigate-to-step="handleNavigateToStep"
+      @home="handleHome"
+    />
   </div>
 </template>
